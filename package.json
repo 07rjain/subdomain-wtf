@@ -6,6 +6,7 @@
   "description": "Rishabh's directory of useful tools, apps, and experiments on subdomain.wtf.",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "icons": "node scripts/export-icons.mjs",
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/catalog.test.mjs",

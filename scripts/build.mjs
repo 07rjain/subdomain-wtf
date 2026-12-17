@@ -96,7 +96,9 @@ const html = `<!doctype html>
   <meta name="twitter:title" content="subdomain.wtf — Curiosity, shipped.">
   <meta name="twitter:description" content="18 projects. One little domain. Useful tools, apps, and experiments by Rishabh.">
   <meta name="twitter:image" content="https://subdomain.wtf/social-card.png">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
   <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>
@@ -105,7 +107,7 @@ const html = `<!doctype html>
 <body id="top">
   <a class="skip-link" href="#projects">Skip to projects</a>
   <header class="site-header wrap">
-    <a class="wordmark" href="/" aria-label="subdomain.wtf home"><span class="brand-mark" aria-hidden="true">s<span>↗</span></span>subdomain<span class="wordmark-suffix">.wtf</span></a>
+    <a class="wordmark" href="/" aria-label="subdomain.wtf home"><img class="brand-mark" src="/favicon.svg?v=2" width="33" height="33" alt="">subdomain<span class="wordmark-suffix">.wtf</span></a>
     <nav aria-label="Main navigation"><a class="nav-projects" href="#projects">The projects <span>${String(projects.length).padStart(2, "0")}</span></a><a class="github-link" href="https://github.com/07rjain/subdomain-wtf" target="_blank" rel="noopener noreferrer">${icon("github")}<span>GitHub</span>${icon("arrow", "nav-arrow")}<span class="sr-only"> (opens in a new tab)</span></a></nav>
   </header>
   <main>

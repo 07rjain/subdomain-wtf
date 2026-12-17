@@ -43,3 +43,5 @@ The apex domain `subdomain.wtf` belongs to this directory. Existing project subd
 ## Content and assets
 
 Project descriptions were checked against their live websites and project READMEs in December 2026. The directory does not report real-time availability. Icons and the hero illustration are inline SVG. Manrope is licensed under the SIL Open Font License; the license is included in `public/fonts/OFL.txt`.
+
+The site mark is a custom S monogram with a lime domain dot. `public/favicon.svg` is the shared source for the header and browser icon. After editing it, run `npm run icons` to regenerate the PNG icons and ICO fallback; this uses the installed Google Chrome through Playwright.
