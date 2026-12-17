@@ -1,0 +1,21 @@
+{
+  "name": "subdomain-wtf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rishabh's directory of useful tools, apps, and experiments on subdomain.wtf.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/catalog.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.66.0"
+  }
+}

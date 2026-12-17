@@ -1,0 +1,45 @@
+# subdomain.wtf
+
+A directory of Rishabh’s apps, tools, and experiments. Eighteen projects, one little domain.
+
+**Website:** [subdomain.wtf](https://subdomain.wtf)  
+**Source:** [07rjain/subdomain-wtf](https://github.com/07rjain/subdomain-wtf)
+
+The site is static HTML, CSS, and a small JavaScript enhancement for search, category filters, sorting, and a random project button. All project cards are present in the generated HTML, so the collection works without JavaScript and is visible to search engines. Search state can be shared through the URL. Fonts are hosted locally. There are no runtime dependencies, database, accounts, analytics, or API keys.
+
+## Develop
+
+Use Node.js 20 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:4173`. Restart the server after editing files. `PORT=3000 npm run dev` selects another port.
+
+```sh
+npm run build       # Generate the static site in dist/
+npm test            # Check catalog completeness and preferred addresses
+npm run test:browser # Check search, filters, sorting, links, and responsive layouts
+```
+
+The browser tests use an installed Google Chrome by default. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use another Chromium executable. Alternatively, run `npx playwright install chromium` and set `PLAYWRIGHT_BUNDLED_CHROMIUM=1`.
+
+## Update the collection
+
+Edit `data/projects.json`. Each entry has a name, short tagline, description, canonical URL, category, tags, icon, and color. Optional `aliases` list alternate addresses that redirect to the same project. Optional `featured` marks a suggested starting point. Array order is the default display order.
+
+Use `sidenotes.subdomain.wtf` for Sidenotes. The former Notegram address is intentionally excluded. Bean Yourself and Papers a Day include their alternate domain links, without creating duplicate project cards.
+
+Run the build and tests after editing. If the number of projects changes, update the catalog count assertions and the social image using `node scripts/social-card.mjs` with the local server running.
+
+## Deploy
+
+Vercel uses the included `vercel.json` to run `npm run build` and serve `dist/`. The framework preset is **Other**. The GitHub repository is connected to the Vercel project so pushes to `main` deploy automatically.
+
+The apex domain `subdomain.wtf` belongs to this directory. Existing project subdomains stay with their individual Vercel projects. Do not attach a wildcard domain to this directory: Nostalgia’s published music sites may use their own subdomains.
+
+## Content and assets
+
+Project descriptions were checked against their live websites and project READMEs in December 2026. The directory does not report real-time availability. Icons and the hero illustration are inline SVG. Manrope is licensed under the SIL Open Font License; the license is included in `public/fonts/OFL.txt`.
