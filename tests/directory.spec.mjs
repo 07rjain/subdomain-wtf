@@ -88,7 +88,7 @@ test("links use the preferred domains and random discovery opens a listed projec
 for (const width of [375, 428, 768, 1280, 1920]) {
   test(`layout fits a ${width}px viewport and has no missing assets`, async ({
     page,
-  }) => {
+  }, testInfo) => {
     const failures = [];
     page.on("response", (response) => {
       if (response.status() >= 400) failures.push(response.url());
@@ -108,7 +108,7 @@ for (const width of [375, 428, 768, 1280, 1920]) {
     }
     expect(failures).toEqual([]);
     await page.screenshot({
-      path: `artifacts/directory-${width}.png`,
+      path: `artifacts/${testInfo.project.name}/directory-${width}.png`,
       fullPage: true,
       animations: "disabled",
       timeout: 10000,
@@ -134,7 +134,7 @@ test("the directory has no serious accessibility violations", async ({
 }) => {
   await page.goto("/");
   const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();
   expect(
     results.violations.map((v) => ({

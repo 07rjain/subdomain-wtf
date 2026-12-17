@@ -9,6 +9,7 @@ export const seoConfig = Object.freeze({
   robots: "max-image-preview:large",
   creator: {
     name: "Rishabh Bothra",
+    email: "07rishabhjain@gmail.com",
     url: "https://www.bothrarishabh.com/",
     sameAs: ["https://github.com/07rjain"],
   },

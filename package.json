@@ -10,7 +10,8 @@
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test tests/catalog.test.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test --project=chromium",
+    "test:cross-browser": "playwright test"
   },
   "engines": {
     "node": ">=20"

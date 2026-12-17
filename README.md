@@ -22,9 +22,18 @@ Open `http://127.0.0.1:4173`. Restart the server after editing files. `PORT=3000
 npm run build       # Generate the static site in dist/
 npm test            # Check catalog completeness and preferred addresses
 npm run test:browser # Check search, filters, sorting, links, and responsive layouts
+npm run test:cross-browser # Run the same suite in Chromium, Firefox, and WebKit
 ```
 
 The browser tests use an installed Google Chrome by default. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use another Chromium executable. Alternatively, run `npx playwright install chromium` and set `PLAYWRIGHT_BUNDLED_CHROMIUM=1`.
+
+For the full browser suite, first run `npx playwright install firefox webkit`. Accessibility checks cover axe rules through WCAG 2.2 AA, skip-link focus, keyboard controls, live result messages, 320px reflow, reduced motion, and forced colors where the browser supports emulation. Automated checks do not establish complete WCAG conformance or replace a screen-reader listening test.
+
+## Contact and launch
+
+The footer’s **Reach out** link opens an email to **07rishabhjain@gmail.com** in the visitor’s email app. The address is configured in `src/seo.config.mjs`. No form service or account is needed.
+
+See [the visitor test](docs/visitor-test.md) for the three-person discovery exercise and a VoiceOver listening checklist. [Launch notes](docs/launch.md) record verification, remaining human checks, and an announcement draft.
 
 ## Update the collection
 

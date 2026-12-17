@@ -111,7 +111,7 @@ const html = `<!doctype html>
         <svg class="doodle-arrow" viewBox="0 0 100 75"><path d="M5 7C63-3 25 55 82 55m-13-11 15 12-17 10"/></svg>
       </div>
     </section>
-    <section class="collection wrap" id="projects" aria-labelledby="collection-title">
+    <section class="collection wrap" id="projects" aria-labelledby="collection-title" tabindex="-1">
       <div class="collection-heading"><div><p class="eyebrow section-eyebrow">THE EVER-GROWING INDEX</p><h2 id="collection-title">A few things I’ve made<span class="project-total">${String(projects.length).padStart(2, "0")}</span></h2></div><p class="collection-note">Different ideas. Same curiosity.</p></div>
       <div class="directory-controls" hidden>
         <form class="search-form" role="search"><label for="project-search" class="sr-only">Search projects</label>${icon("search")}<input type="search" id="project-search" name="q" placeholder="Find a project, tool, or rabbit hole…" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></form>
@@ -125,7 +125,7 @@ const html = `<!doctype html>
     </section>
     <aside class="about-strip wrap" aria-label="About the maker"><div><span class="about-label">A NOTE FROM THE MAKER</span><p>Some ideas are useful.<br>Some just need to exist.</p></div><div class="about-copy"><p>I’m Rishabh. I make things that scratch an itch, answer a question, or turn an ordinary task into something a little better. This is where those side quests live.</p><a href="https://www.bothrarishabh.com" target="_blank" rel="noopener noreferrer">A little more about me ${icon("arrow")}<span class="sr-only"> (opens in a new tab)</span></a></div></aside>
   </main>
-  <footer class="site-footer wrap"><a class="footer-wordmark" href="/">subdomain.wtf <span aria-hidden="true">✳</span></a><p>Made with curiosity by <a href="https://www.bothrarishabh.com" target="_blank" rel="noopener noreferrer">Rishabh<span class="sr-only"> (opens in a new tab)</span></a>.</p><a href="#top" class="back-top">Back to top ↑</a></footer>
+  <footer class="site-footer wrap"><a class="footer-wordmark" href="/">subdomain.wtf <span aria-hidden="true">✳</span></a><p>Made with curiosity by <a href="https://www.bothrarishabh.com" target="_blank" rel="noopener noreferrer">Rishabh<span class="sr-only"> (opens in a new tab)</span></a>.</p><nav class="footer-links" aria-label="Footer links"><a class="reach-out" href="mailto:${escape(seoConfig.creator.email)}?subject=${encodeURIComponent("Hello from subdomain.wtf")}" aria-label="Reach out to Rishabh by email">Reach out ${icon("arrow")}</a><a href="#top" class="back-top">Back to top ↑</a></nav></footer>
 </body>
 </html>`;
 
