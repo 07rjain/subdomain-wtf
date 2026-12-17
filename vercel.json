@@ -120,6 +120,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "subdomain-wtf.vercel.app"
+        }
+      ],
+      "destination": "https://subdomain.wtf/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -128,6 +139,17 @@
         }
       ],
       "destination": "https://subdomain.wtf/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "subdomain-wtf-rishabhs-projects-06f2ff81.vercel.app"
+        }
+      ],
+      "destination": "https://subdomain.wtf/",
       "permanent": true
     },
     {
