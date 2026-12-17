@@ -8,6 +8,8 @@
   const empty = document.querySelector(".empty-state");
   const filters = new Set(buttons.map((button) => button.dataset.filter));
   const state = { category: "all", query: "", sort: "featured" };
+  const robots = document.querySelector('meta[name="robots"]');
+  const defaultRobots = robots.content;
 
   function syncFromURL() {
     const params = new URLSearchParams(location.search);
@@ -68,6 +70,11 @@
         : url.searchParams.delete("sort");
       history.replaceState(null, "", url);
     }
+    // Public search/filter URLs are useful to share, but are not landing pages.
+    const params = new URLSearchParams(location.search);
+    robots.content = ["q", "category", "sort"].some((key) => params.has(key))
+      ? `noindex, follow, ${defaultRobots}`
+      : defaultRobots;
   }
 
   document

@@ -34,6 +34,14 @@ Use `sidenotes.subdomain.wtf` for Sidenotes. The former Notegram address is inte
 
 Run the build and tests after editing. If the number of projects changes, update the catalog count assertions and the social image using `node scripts/social-card.mjs` with the local server running.
 
+## SEO
+
+`src/seo.config.mjs` is the shared source for the canonical origin, page title, description, creator identity, social image metadata, and JSON-LD. Project descriptions and counts come from `data/projects.json`. The build generates crawlable HTML, `robots.txt`, and a sitemap containing the single canonical directory page. Project subdomains are independent sites and do not belong in this host’s sitemap.
+
+The homepage is indexable. Search, category, and sort URLs stay usable and shareable, with `noindex, follow` response headers in Vercel and matching client-side robots metadata. The error document and raw catalog JSON are excluded from indexing. Stable production `.vercel.app` aliases redirect to `subdomain.wtf`; other Vercel aliases receive `noindex` headers. Public preview URLs are still public: crawler directives do not provide authentication.
+
+SEO browser checks verify initial HTML, metadata, structured-data relationships, canonical sitemap coverage, no-JavaScript content, filtered views, and real missing-page responses. See `docs/seo-audit.md` for the audit evidence, limitations, and monitoring checklist. No Search Console, IndexNow, or other indexing submissions run automatically.
+
 ## Deploy
 
 Vercel uses the included `vercel.json` to run `npm run build` and serve `dist/`. The framework preset is **Other**. The GitHub repository is connected to the Vercel project so pushes to `main` deploy automatically.

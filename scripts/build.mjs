@@ -2,6 +2,7 @@ import { readFile, mkdir, rm, cp, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { icon } from "../src/icons.mjs";
+import { seoConfig, createStructuredData } from "../src/seo.config.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const projects = JSON.parse(
@@ -48,54 +49,37 @@ function card(project, index) {
   </article>`;
 }
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "subdomain.wtf — Curiosity, shipped.",
-  url: "https://subdomain.wtf/",
-  description: "A directory of apps, useful tools, and experiments by Rishabh.",
-  author: {
-    "@type": "Person",
-    name: "Rishabh Bothra",
-    url: "https://www.bothrarishabh.com",
-  },
-  mainEntity: {
-    "@type": "ItemList",
-    numberOfItems: projects.length,
-    itemListElement: projects.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "WebSite",
-        name: p.name,
-        url: p.url,
-        description: p.description,
-      },
-    })),
-  },
-};
+const structuredData = createStructuredData(projects);
+const description = seoConfig.description(projects.length);
+const socialImage = new URL(seoConfig.socialImage.path, seoConfig.siteUrl).href;
 
 const html = `<!doctype html>
-<html lang="en">
+<html lang="${escape(seoConfig.language)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f2">
-  <title>subdomain.wtf — Curiosity, shipped.</title>
-  <meta name="description" content="Useful tools, curious experiments, and a few what-ifs. Explore 18 projects by Rishabh, from Sidenotes and Browser Control to local AI and creative tools.">
-  <link rel="canonical" href="https://subdomain.wtf/">
+  <title>${escape(seoConfig.title)}</title>
+  <meta name="description" content="${escape(description)}">
+  <meta name="author" content="${escape(seoConfig.creator.name)}">
+  <meta name="robots" content="${escape(seoConfig.robots)}">
+  <link rel="canonical" href="${escape(seoConfig.siteUrl)}">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="subdomain.wtf">
-  <meta property="og:title" content="subdomain.wtf — Curiosity, shipped.">
-  <meta property="og:description" content="18 projects. One little domain. A collection of useful tools, apps, and experiments by Rishabh.">
-  <meta property="og:url" content="https://subdomain.wtf/">
-  <meta property="og:image" content="https://subdomain.wtf/social-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="${escape(seoConfig.siteName)}">
+  <meta property="og:locale" content="${escape(seoConfig.locale)}">
+  <meta property="og:title" content="${escape(seoConfig.title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${escape(seoConfig.siteUrl)}">
+  <meta property="og:image" content="${escape(socialImage)}">
+  <meta property="og:image:width" content="${seoConfig.socialImage.width}">
+  <meta property="og:image:height" content="${seoConfig.socialImage.height}">
+  <meta property="og:image:type" content="${escape(seoConfig.socialImage.type)}">
+  <meta property="og:image:alt" content="${escape(seoConfig.imageAlt(projects.length))}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="subdomain.wtf — Curiosity, shipped.">
-  <meta name="twitter:description" content="18 projects. One little domain. Useful tools, apps, and experiments by Rishabh.">
-  <meta name="twitter:image" content="https://subdomain.wtf/social-card.png">
+  <meta name="twitter:title" content="${escape(seoConfig.title)}">
+  <meta name="twitter:description" content="${escape(description)}">
+  <meta name="twitter:image" content="${escape(socialImage)}">
+  <meta name="twitter:image:alt" content="${escape(seoConfig.imageAlt(projects.length))}">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any">
   <link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
@@ -114,7 +98,7 @@ const html = `<!doctype html>
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy"><p class="eyebrow"><span class="tiny-spark" aria-hidden="true">✳</span> A PERSONAL COLLECTION BY RISHABH</p>
       <h1 id="hero-title">Curiosity,<br><span class="hero-italic">shipped.</span><span class="hero-period" aria-hidden="true">✳</span></h1>
-      <p class="hero-description">Useful tools, weekend experiments, and a few <span class="nowrap">“what ifs.”</span> A little corner of the internet for everything I’m building.</p>
+      <p class="hero-description">A directory of AI apps, developer tools, and creative side projects by Rishabh. Useful tools, weekend experiments, and a few <span class="nowrap">“what ifs.”</span></p>
       <a class="explore-link" href="#projects">Find your next rabbit hole <span aria-hidden="true">↓</span></a></div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -159,14 +143,14 @@ await writeFile(
 );
 await writeFile(
   path.join(root, "dist/robots.txt"),
-  "User-agent: *\nAllow: /\nSitemap: https://subdomain.wtf/sitemap.xml\n",
+  `User-agent: *\nAllow: /\nSitemap: ${new URL("sitemap.xml", seoConfig.siteUrl).href}\n`,
 );
 await writeFile(
   path.join(root, "dist/sitemap.xml"),
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://subdomain.wtf/</loc></url></urlset>\n',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(seoConfig.siteUrl)}</loc></url></urlset>\n`,
 );
 await writeFile(
   path.join(root, "dist/404.html"),
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · subdomain.wtf</title><link rel="stylesheet" href="/style.css"><main class="not-found wrap"><p class="eyebrow">404 · A WRONG TURN</p><h1>This rabbit hole<br>doesn’t go anywhere.</h1><p>There are plenty of good ones back in the collection.</p><a class="explore-link" href="/">Back to the projects ↗</a></main></html>',
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, follow"><title>Page not found · subdomain.wtf</title><link rel="stylesheet" href="/style.css"><main class="not-found wrap"><p class="eyebrow">404 · A WRONG TURN</p><h1>This rabbit hole<br>doesn’t go anywhere.</h1><p>There are plenty of good ones back in the collection.</p><a class="explore-link" href="/">Back to the projects ↗</a></main></html>',
 );
 console.log(`Built ${projects.length} projects → dist/`);
