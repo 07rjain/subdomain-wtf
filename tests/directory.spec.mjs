@@ -110,6 +110,8 @@ for (const width of [375, 428, 768, 1280, 1920]) {
     await page.screenshot({
       path: `artifacts/directory-${width}.png`,
       fullPage: true,
+      animations: "disabled",
+      timeout: 10000,
     });
   });
 }
