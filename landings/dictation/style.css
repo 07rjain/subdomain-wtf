@@ -73,3 +73,6 @@ footer a{white-space:nowrap;color:var(--ink)}
   footer{align-items:flex-start;flex-direction:column}
 }
 .mic:hover{transform:scale(1.05)}
+#motion{position:absolute;right:5%;bottom:0;padding:9px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--blue)}
+#motion svg{display:block}
+#motion:hover{background:var(--blue);color:white}
