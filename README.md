@@ -68,6 +68,8 @@ These static sites have independent Vercel deployments. The directory build does
 | `landings/imagery` | `subdomain-imagery-sdk` | [Imagery SDK](https://imagery-sdk.subdomain.wtf/) |
 | `landings/dictation` | `subdomain-dictation` | [Groq Dictation Kit](https://dictation.subdomain.wtf/) |
 
+Publish and verify the Imagery SDK 0.4.0 (or newer) npm release before deploying the Imagery landing page’s Nano Banana 3 example. The example uses the page’s existing `edit.webp` as input.
+
 ## Content and assets
 
 Project descriptions were checked against their live websites and project READMEs in December 2026. The directory does not report real-time availability. Icons and the hero illustration are inline SVG. Manrope is licensed under the SIL Open Font License; the license is included in `public/fonts/OFL.txt`.
