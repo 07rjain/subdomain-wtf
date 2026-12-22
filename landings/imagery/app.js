@@ -1,5 +1,6 @@
 const scene = document.querySelector('#scene');
 const sample = document.querySelector('#sample');
+const inpaintSetup = document.querySelector('#inpaint-setup');
 const steps = {
   generate: [sample.textContent, scene.alt],
   edit: [`import { ImageClient } from '@rishabhbothra/imagery';
@@ -15,22 +16,32 @@ const result = await client.images.edit({
   prompt: 'Turn sunset into a starry, moonlit night.',
 });`, 'A full moon over blue mountains under a starry sky'],
   inpaint: [`import { ImageClient } from '@rishabhbothra/imagery';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const client = ImageClient.fromEnv();
-const data = await readFile('night.png');
+const data = await readFile('edit.webp');
 
 const result = await client.images.inpaint({
   provider: 'google',
-  model: 'gemini-3.1-flash-image-preview',
-  image: { data, mediaType: 'image/png' },
+  model: 'gemini-nano-banana-3',
+  image: { data, mediaType: 'image/webp' },
   prompt: 'Replace the full moon with a crescent.',
   semanticMask: 'Change only the moon.',
-});`, 'A crescent moon in the same night landscape']
+});
+
+const image = result.images[0];
+if (!image) throw new Error('Gemini did not return an image.');
+const extension = image.mediaType === 'image/png' ? 'png'
+  : image.mediaType === 'image/jpeg' ? 'jpg'
+  : image.mediaType === 'image/webp' ? 'webp'
+  : undefined;
+if (!extension) throw new Error('Unexpected image format.');
+await writeFile('crescent.' + extension, image.data);`, 'A crescent moon in the same night landscape']
 };
 
 function showExample(op) {
   const [code, alt] = steps[op];
+  inpaintSetup.hidden = op !== 'inpaint';
   scene.src = op + '.webp';
   scene.alt = alt;
   document.querySelector('#counter').textContent = '0' + (Object.keys(steps).indexOf(op) + 1) + ' / 03';

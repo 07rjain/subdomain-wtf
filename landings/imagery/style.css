@@ -41,6 +41,7 @@ figcaption .label{margin-bottom:13px;color:white}
 h2{font-size:clamp(42px,5vw,68px)}
 #examples p{max-width:26em}
 #examples .options{max-width:365px;margin-top:24px}
+#inpaint-setup a{text-decoration:underline;text-underline-offset:.18em}
 .editor{background:#1d1b23;border:1px solid var(--line);border-radius:16px;min-width:0;font-size:14px}
 .editor>div{border-bottom:1px solid var(--line);padding:10px 20px;color:#d5c9f8}
 .editor button{padding:8px}
