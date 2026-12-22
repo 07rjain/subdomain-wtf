@@ -31,9 +31,7 @@ modes.forEach((button, index) => {
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const { sin, cos, exp } = Math;
-const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduced.matches;
 let visible = false;
 let frame, lastTime, elapsed = 0;
 let width, height, samples;
@@ -84,24 +82,13 @@ function animate(now) {
 
 function syncMotion() {
   cancelAnimationFrame(frame);
-  motion.setAttribute('aria-label', paused ? 'Play waveform' : 'Pause waveform');
-  motion.querySelector('path').setAttribute('d', paused
-    ? 'M4 2l10 6-10 6z' : 'M4 3h3v10H4zm5 0h3v10H9z');
-  if (visible && !paused && !document.hidden) {
+  if (visible && !reduced.matches && !document.hidden) {
     lastTime = performance.now();
     frame = requestAnimationFrame(animate);
   }
 }
 
-motion.hidden = false;
-motion.onclick = () => {
-  paused = !paused;
-  syncMotion();
-};
-reduced.addEventListener('change', () => {
-  paused = reduced.matches;
-  syncMotion();
-});
+reduced.addEventListener('change', syncMotion);
 document.addEventListener('visibilitychange', syncMotion);
 resize();
 new ResizeObserver(resize).observe(canvas);
