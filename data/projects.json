@@ -36,6 +36,50 @@
     "featured": true
   },
   {
+    "id": "airink",
+    "name": "AirInk",
+    "tagline": "Draw in the air on a video call.",
+    "description": "Pinch your fingers to draw on your webcam feed. Erase with two fingers and share the result through OBS Virtual Camera.",
+    "url": "https://airink.subdomain.wtf",
+    "category": "Creative",
+    "tags": ["Hand tracking", "Webcam"],
+    "icon": "ink",
+    "color": "mint"
+  },
+  {
+    "id": "unified-llm-client",
+    "name": "Unified LLM Client",
+    "tagline": "One client for three AI providers.",
+    "description": "Use OpenAI, Anthropic, and Gemini through one TypeScript client. Stream replies, call tools, and track costs per conversation.",
+    "url": "https://llm.subdomain.wtf",
+    "category": "Developer tools",
+    "tags": ["TypeScript", "LLM"],
+    "icon": "layers",
+    "color": "butter"
+  },
+  {
+    "id": "imagery-sdk",
+    "name": "Imagery SDK",
+    "tagline": "Generate and edit images in code.",
+    "description": "Create images from prompts, edit reference photos, or repaint a selected area with OpenAI and Gemini in TypeScript.",
+    "url": "https://imagery-sdk.subdomain.wtf",
+    "category": "Developer tools",
+    "tags": ["Image generation", "TypeScript"],
+    "icon": "landscape",
+    "color": "lilac"
+  },
+  {
+    "id": "groq-dictation-kit",
+    "name": "Groq Dictation Kit",
+    "tagline": "Add voice typing to your app.",
+    "description": "Capture speech in the browser, then transcribe and clean up the text with Groq. Try the live demo with your own API key.",
+    "url": "https://dictation.subdomain.wtf",
+    "category": "Developer tools",
+    "tags": ["Speech to text", "TypeScript"],
+    "icon": "waveform",
+    "color": "blue"
+  },
+  {
     "id": "bean-yourself",
     "name": "Bean Yourself",
     "tagline": "A whole toolbox. Right in your browser.",

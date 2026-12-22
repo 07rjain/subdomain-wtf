@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="450" viewBox="0 0 560 450">
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#c6c5d6"/></pattern>
+<linearGradient id="c"><stop stop-color="#948afc"/><stop offset="1" stop-color="#312bc4"/></linearGradient>
+<linearGradient id="top" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#2a21b6"/><stop offset="1" stop-color="#7468ff"/></linearGradient>
+<path id="wire" d="M88 100l86-50q15-9 30 0l132 76q17 10 17 28v49"/>
+<path id="mid" d="M88 232l86-50q15-9 30 0l60 35q15 9 30 0l51-30"/>
+<path id="last" d="M88 365l86-50q15-9 30 0l29 17q15 9 30 0l100-58q15-9 15-27v-35"/>
+<g id="row"><use href="#wire"/><use href="#mid"/><use href="#last"/></g>
+<g id="port">
+<path fill="#d6d3ff" d="M12 0l70-40 70 40v20L82 60 12 20z"/>
+<path fill="#a5a1f2" d="M82 40l70-40v20L82 60z"/>
+<path fill="#fdfcf8" d="M12 0l70-40 70 40-70 40z"/>
+<path fill="none" stroke="#4138b3" stroke-width="1.5" d="M12 0l70-40 70 40v20L82 60 12 20zM12 0l70 40 70-40m-70 40v20M12 12l70 40 70-40"/>
+</g>
+<path id="cross" d="M-5 0h10M0-5v10" stroke="#777594"/>
+</defs>
+<rect width="560" height="450" fill="url(#dots)"/>
+<g><use href="#cross" x="8" y="8"/><use href="#cross" x="552" y="8"/><use href="#cross" x="8" y="440"/><use href="#cross" x="552" y="440"/></g>
+<g fill="none" stroke-linejoin="round">
+<use href="#row" stroke="#21146e" stroke-width="38" opacity=".09" transform="translate(0 26)"/>
+<use href="#row" stroke="#251e95" stroke-width="37" transform="translate(0 11)"/>
+<use href="#row" stroke="#675ce3" stroke-width="37" transform="translate(0 6)"/>
+<use href="#row" stroke="url(#c)" stroke-width="37"/>
+<use href="#row" stroke="#e1dcff" stroke-width="29"/>
+<use href="#row" stroke="#5141ec" stroke-width="24"/>
+<use href="#row" stroke="#f4f3ff" stroke-width="16"/>
+<use href="#row" stroke="#4d42df" stroke-width="11"/>
+<use href="#row" stroke="#ebe9ff" stroke-width="3"/>
+</g>
+<g fill="#191932" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="bold" text-anchor="middle" letter-spacing="-.6">
+<use href="#port" y="101"/><text transform="matrix(.64 -.37 .87 .5 88 105)">OpenAI</text>
+<use href="#port" y="233"/><text transform="matrix(.64 -.37 .87 .5 88 237)">Anthropic</text>
+<use href="#port" y="366"/><text transform="matrix(.64 -.37 .87 .5 88 370)">Gemini</text>
+</g>
+<path d="M267 261l135-78 135 78-135 78z" fill="#2f2285" opacity=".1"/>
+<g stroke="#231586" stroke-width="2" stroke-linejoin="round">
+<path fill="#392fba" d="M267 202l135 78 135-78v43l-135 78-135-78z"/>
+<path fill="#201684" d="M402 280l135-78v43l-135 78z"/>
+<path fill="url(#top)" d="M267 202l135-78 135 78-135 78z"/>
+</g>
+<path fill="none" stroke="#aca3ff" stroke-width="2" d="M268 202l134 78 134-78M268 229l134 78 134-78"/>
+<g transform="matrix(.72 -.416 .81 .468 402 202)">
+<rect x="-83" y="-35" width="166" height="70" rx="14" fill="#faf9f5"/>
+<text y="9" fill="#332fd5" font-family="Helvetica,Arial,sans-serif" font-size="29" font-weight="bold" letter-spacing="-1.5" text-anchor="middle">LLMClient</text>
+</g>
+<g fill="#bcffbf"><circle cx="292" cy="230" r="4"/><circle cx="306" cy="238" r="4"/><circle cx="320" cy="246" r="4"/></g>
+</svg>

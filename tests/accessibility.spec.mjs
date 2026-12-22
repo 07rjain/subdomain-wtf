@@ -10,7 +10,7 @@ test("skip link moves keyboard focus into the directory", async ({ page, browser
   await page.keyboard.press("Tab");
   await expect(page.getByRole("searchbox")).toBeFocused();
   await page.keyboard.type("android");
-  await expect(page.getByRole("status")).toHaveText("1 project of 18");
+  await expect(page.getByRole("status")).toHaveText("1 project of 22");
   await expect(page.getByRole("searchbox")).toBeFocused();
 });
 
@@ -18,12 +18,12 @@ test("the project controls expose names, selection, and live result messages", a
   await page.goto("/");
   await expect(page.getByRole("searchbox", { name: "Search projects" })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Sort by" })).toBeVisible();
-  const creative = page.getByRole("button", { name: "Creative 2", exact: true });
+  const creative = page.getByRole("button", { name: "Creative 3", exact: true });
   await creative.focus();
   await page.keyboard.press("Space");
   await expect(creative).toHaveAttribute("aria-pressed", "true");
   await expect(creative).toBeFocused();
-  await expect(page.getByRole("status")).toHaveText("2 projects of 18");
+  await expect(page.getByRole("status")).toHaveText("3 projects of 22");
   await expect(page.getByRole("status")).toHaveAttribute("aria-live", "polite");
   await expect(page.getByRole("link", { name: /Reach out to Rishabh by email/ })).toHaveAttribute(
     "href", "mailto:07rishabhjain@gmail.com?subject=Hello%20from%20subdomain.wtf",
@@ -51,7 +51,7 @@ test("reduced motion preserves the complete discovery flow", async ({ page }) =>
   expect(await page.locator(".hero-period").evaluate(el => getComputedStyle(el).animationName)).toBe("none");
   await page.getByRole("searchbox").fill("sidenotes");
   await expect(page.locator(".project-card:visible")).toHaveCount(1);
-  await expect(page.getByRole("status")).toHaveText("1 project of 18");
+  await expect(page.getByRole("status")).toHaveText("1 project of 22");
 });
 
 test("forced colors retains a visible selected filter", async ({ page, browserName }) => {
@@ -59,7 +59,7 @@ test("forced colors retains a visible selected filter", async ({ page, browserNa
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/");
   expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true);
-  const filter = page.getByRole("button", { name: "All projects 18", exact: true });
+  const filter = page.getByRole("button", { name: "All projects 22", exact: true });
   expect(await filter.evaluate(el => getComputedStyle(el).outlineStyle)).toBe("solid");
   await expect(filter).toHaveAttribute("aria-pressed", "true");
 });

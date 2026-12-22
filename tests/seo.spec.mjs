@@ -7,7 +7,7 @@ test("initial HTML has descriptive metadata and all project links without JavaSc
   const response = await request.get("/");
   expect(response.status()).toBe(200);
   const html = await response.text();
-  expect(html.match(/data-project=/g)).toHaveLength(18);
+  expect(html.match(/data-project=/g)).toHaveLength(22);
   expect(html).toContain(
     "AI Apps, Developer Tools &amp; Projects | subdomain.wtf",
   );
@@ -25,7 +25,7 @@ test("initial HTML has descriptive metadata and all project links without JavaSc
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    /18 apps and side projects by Rishabh/,
+    /22 apps and side projects by Rishabh/,
   );
   await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute(
     "content",
@@ -45,7 +45,7 @@ test("initial HTML has descriptive metadata and all project links without JavaSc
   ]) {
     await expect(page.locator(selector)).toHaveAttribute(
       "content",
-      /18 apps, tools, and side projects/,
+      /22 apps, tools, and side projects/,
     );
   }
   const socialImage = await request.get("/social-card.png");
@@ -74,7 +74,7 @@ test("JSON-LD names the site and describes the same projects as the visible dire
   expect(website.publisher["@id"]).toBe(person["@id"]);
   expect(collection.isPartOf["@id"]).toBe(website["@id"]);
   expect(collection.mainEntity["@id"]).toBe(list["@id"]);
-  expect(list.numberOfItems).toBe(18);
+  expect(list.numberOfItems).toBe(22);
   const visible = await page.locator(".project-card").evaluateAll((cards) =>
     cards.map((card) => ({
       name: card.dataset.name,
@@ -145,7 +145,7 @@ test("filtered views stay shareable and noindex while reset restores homepage in
     "content",
     /noindex/,
   );
-  await page.getByRole("button", { name: "Creative 2", exact: true }).click();
+  await page.getByRole("button", { name: "Creative 3", exact: true }).click();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     "content",
     /noindex/,

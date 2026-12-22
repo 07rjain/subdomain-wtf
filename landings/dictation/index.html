@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groq Dictation Kit — Speech to clean text for TypeScript</title>
+  <meta name="description" content="Add browser dictation to your app with an open-source TypeScript library for recording, Groq Whisper transcription and transcript cleanup. Try the live demo.">
+  <link rel="canonical" href="https://dictation.subdomain.wtf/">
+  <meta property="og:url" content="https://dictation.subdomain.wtf/">
+  <meta property="og:title" content="Groq Dictation Kit">
+  <meta property="og:description" content="Capture speech in the browser, transcribe with Whisper, and compare the raw and cleaned transcripts.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">Groq Dictation Kit</a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/07rjain/dictation_library#readme">Docs</a>
+      <a href="https://www.npmjs.com/package/groq-dictation-kit">npm</a>
+      <a class="repo" href="https://github.com/07rjain/dictation_library">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="label"><i></i> Open source &nbsp;/&nbsp; TypeScript</div>
+      <h1>Speech in. <em>Clean text out.</em></h1>
+      <p>Add dictation to your app. Capture audio in the browser, transcribe with Groq Whisper, and remove fillers and false starts.</p>
+      <div class="actions">
+        <a class="primary" href="https://07rjain.github.io/dictation_library/">Try live demo <span aria-hidden="true">↗</span></a>
+        <button id="copy" aria-label="Copy npm install command"><code>npm install groq-dictation-kit</code>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg>
+          <span role="status"></span>
+        </button>
+      </div>
+      <small>Bring your own Groq API key for the demo.</small>
+      <div class="sound">
+        <canvas aria-hidden="true"></canvas>
+        <a class="mic" aria-label="Open live dictation demo" href="https://07rjain.github.io/dictation_library/">
+          <svg width="44" height="44" viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"><rect x="14" y="4" width="12" height="21" rx="6"/><path d="M9 19a11 11 0 0 0 22 0M20 30v6m-5 0h10"/></svg>
+        </a>
+      </div>
+    </section>
+    <section class="example" aria-label="Example transcript">
+      <div class="switch">
+        <button aria-pressed="false">Raw speech</button>
+        <button aria-pressed="true">Clean text</button>
+      </div>
+      <p aria-live="polite">“Let’s move the design review to Friday at three.”</p>
+    </section>
+    <section class="details" aria-labelledby="how">
+      <h2 id="how">Inside the kit</h2>
+      <div class="grid">
+        <article><b>01 / Capture</b><h3>Record in the browser</h3><p>Use BrowserRecorder for a voice note, or show partial transcripts while someone keeps speaking.</p></article>
+        <article><b>02 / Transcribe</b><h3>Handle longer audio</h3><p>Send audio to Whisper from your server. Split long recordings into overlapping chunks and resume interrupted jobs.</p></article>
+        <article><b>03 / Clean up</b><h3>Keep both versions</h3><p>Get the raw transcript alongside the edited text. Check the models, fallbacks and timing for each stage.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>Independent MIT-licensed project. Unaffiliated with Groq, Inc.</span><a href="https://github.com/07rjain/dictation_library/issues">Report an issue ↗</a></footer>
+</body>
+</html>

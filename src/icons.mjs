@@ -1,4 +1,8 @@
 const paths = {
+  ink: '<path d="M3 21c1-5 5-1 7-5m0 0 1-4L20 3l2 2-9 10-3 1ZM3 12c-1-5 8-2 6-7-1-2-4-2-5 0"/>',
+  layers: '<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+  landscape: '<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 19 5-5 3 3 6-7 5 6"/>',
+  waveform: '<path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-9v4"/>',
   arrow: '<path d="M7 17 17 7M7 7h10v10"/>',
   search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/>',
   notes:

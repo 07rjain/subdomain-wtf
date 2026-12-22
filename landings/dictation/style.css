@@ -1,0 +1,75 @@
+@font-face{font-family:DM;src:url(sans.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(regular.ttf);font-display:swap}
+@font-face{font-family:Instrument;src:url(italic.ttf);font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#171922;--blue:#304fee;--paper:#faf9f4;--line:#deded7}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px DM,Arial,sans-serif}
+header,footer,.details{width:min(90%,1190px);margin:auto}
+header,footer,nav,.brand,.actions,.actions>*,.label,.switch{display:flex;align-items:center}
+header,footer{justify-content:space-between;border-bottom:1px solid var(--line);padding:22px 0}
+a,button{color:inherit;text-decoration:none;font:inherit;transition:.18s}
+button{border:none;background:none;cursor:pointer}
+a:hover,nav a:hover,#copy:hover{color:var(--blue)}
+.brand{gap:10px;font-weight:730;font-size:21px;letter-spacing:-.9px}
+nav{gap:30px;font-weight:550;font-size:15px}
+.repo,#copy,.switch{border:1px solid #d5d5cd}
+.repo{padding:9px 16px;border-radius:30px}
+.repo span{margin-left:4px}
+.hero,.example{text-align:center}
+.hero{padding-top:clamp(58px,8vh,105px)}
+.label,b{font:500 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.55px;color:#444858}
+.label{justify-content:center;gap:10px}
+i{background:#ff6036;width:8px;height:8px;border-radius:50%}
+h1,h2,.example p{font:400 clamp(70px,8.85vw,146px)/1.04 Instrument,serif;letter-spacing:-.035em;margin:23px 0}
+em{color:var(--blue)}
+.hero p,article p{color:#565965;line-height:1.55}
+.hero p{font-size:clamp(17px,1.42vw,21px);width:min(90%,570px);margin:auto;text-wrap:balance}
+.actions{justify-content:center;gap:12px;margin:29px auto 13px}
+.actions>*{height:52px;padding:0 21px;gap:15px;border-radius:10px;justify-content:center}
+.primary{background:var(--blue);color:white;font-weight:600}
+.primary span{font-size:21px}
+.primary:hover{background:#203ac7;color:white;transform:translateY(-2px)}
+#copy{position:relative;background:#fff9;font-size:14px}
+#copy span{position:absolute;bottom:110%;background:var(--ink);color:white;border-radius:6px}
+#copy span:not(:empty){padding:6px 12px}
+small,footer{font-size:13px;color:#636571}
+.sound,.mic{display:grid;place-items:center;position:relative}
+.sound{height:clamp(200px,19vw,330px);margin:18px 0 12px}
+canvas{position:absolute;width:100%;height:100%}
+.mic{width:88px;aspect-ratio:1;border-radius:50%;background:#fb592d;box-shadow:0 0 0 9px var(--paper),0 0 0 10px #fb592d66,0 0 0 20px #faf9f4dd,0 0 0 21px #fb592d38}
+.switch{width:fit-content;margin:auto;padding:4px;border-radius:40px}
+.switch button{padding:8px 17px;border-radius:30px;font-weight:550;font-size:14px}
+.switch button[aria-pressed=true]{background:var(--ink);color:white}
+.example p{font-size:clamp(29px,3vw,49px);letter-spacing:-.015em;margin:22px auto 0;width:min(90%,1040px);min-height:2.4em}
+.details{margin-top:60px;border-top:1px solid var(--line);padding:50px 0 80px}
+h2{font-size:64px;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw}
+b{color:var(--blue)}
+h3{font-size:22px;letter-spacing:-.7px;margin:16px 0 0}
+article p{margin:9px 0 0}
+footer{border-top:1px solid var(--line);border-bottom:none;gap:20px}
+footer a{white-space:nowrap;color:var(--ink)}
+@media(max-width:740px){
+  header{padding:17px 0}
+  .brand{font-size:17px;gap:6px}
+  .brand img{width:25px}
+  nav{font-size:13px;gap:14px}
+  nav a:nth-child(2){display:none}
+  .repo{padding:0;border:none}
+  .repo span{margin:0}
+  .hero{padding-top:46px}
+  h1{font-size:min(16vw,92px);margin:20px auto}
+  em{display:block}
+  .hero p{font-size:16px;max-width:420px}
+  .actions{flex-direction:column;margin-top:23px;gap:9px}
+  .actions>*{width:min(90%,315px);height:46px}
+  #copy{font-size:13px;padding:0 8px;gap:10px}
+  .sound{height:165px;margin:9px 0}
+  .mic{width:62px}
+  .mic svg{width:32px}
+  .grid{grid-template-columns:1fr;gap:31px}
+  .details{margin-top:45px;padding:35px 0}
+  h2{font-size:48px;margin-bottom:26px}
+  footer{align-items:flex-start;flex-direction:column}
+}
+.mic:hover{transform:scale(1.05)}

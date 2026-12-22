@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified LLM Client — TypeScript SDK for OpenAI, Anthropic &amp; Gemini</title>
+<meta name="description" content="Call three AI providers from one TypeScript client. Compare working code examples, install the npm package and explore streaming, tools, routing and cost tracking.">
+<link rel="canonical" href="https://llm.subdomain.wtf/">
+<meta property="og:url" content="https://llm.subdomain.wtf/">
+<meta property="og:title" content="Unified LLM Client">
+<meta property="og:description" content="One TypeScript client for OpenAI, Anthropic and Gemini.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://llm.subdomain.wtf/social.png">
+<meta property="og:image:alt" content="Three provider cables merge into a single TypeScript client.">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.svg" width="36" height="36" alt="">Unified LLM Client</a>
+<nav aria-label="Resources"><a href="https://07rjain.github.io/LLMlibrary/">Docs</a><a href="https://github.com/07rjain/LLMlibrary">GitHub <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="headline">
+<div>
+<div class="label"><b>TS</b> TypeScript SDK</div>
+<h1 id="headline">Three providers.<br><em>One client.</em></h1>
+<p>Build with OpenAI, Anthropic and Google Gemini. Switch models while keeping the same messages, tools and usage tracking.</p>
+<div class="actions"><a class="action" href="https://07rjain.github.io/LLMlibrary/GETTING_STARTED">Get started <span aria-hidden="true">↗</span></a>
+<button class="copy" data-target="install" aria-label="Copy npm install command"><code id="install">npm i unified-llm-client</code><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></svg></button></div>
+</div>
+<img class="loom" src="/circuit.svg" width="560" height="450" alt="OpenAI, Anthropic and Gemini converge on the LLMClient interface.">
+</section>
+<section class="demo" aria-labelledby="example">
+<div class="intro">
+<div class="label">01 &nbsp; / &nbsp; Quick start</div>
+<h2 id="example">Swap the model.<br>Keep the code.</h2>
+<p>Pick a provider to see the model ID and environment variable for your first request.</p>
+<div class="providers" role="group" aria-label="Example provider">
+<button aria-pressed="true" data-model="gpt-5.4-mini" data-env="OPENAI_API_KEY">OpenAI</button>
+<button aria-pressed="false" data-model="claude-sonnet-4-6" data-env="ANTHROPIC_API_KEY">Anthropic</button>
+<button aria-pressed="false" data-model="gemini-3.6-flash" data-env="GEMINI_API_KEY">Gemini</button>
+</div>
+<p class="note" aria-live="polite">Set <code id="env">OPENAI_API_KEY</code> on your server before running this example.</p>
+</div>
+<div class="editor"><div class="title"><span>example.ts</span><button class="copy" data-target="snippet" aria-label="Copy TypeScript example">Copy code</button></div>
+<pre tabindex="0" aria-label="TypeScript example"><code id="snippet"><i>import</i> { LLMClient } <i>from</i> <span class="str">'unified-llm-client'</span>;
+
+<i>const</i> client = LLMClient.<b>fromEnv</b>();
+
+<i>const</i> reply = <i>await</i> client.<b>complete</b>({
+  model: <mark id="model">'gpt-5.4-mini'</mark>,
+  messages: [{
+    role: <span class="str">'user'</span>,
+    content: <span class="str">'Why is the sky blue?'</span>
+  }]
+});
+
+console.<b>log</b>(reply.text, reply.usage.costUSD);</code></pre></div>
+</section>
+<section class="features" aria-labelledby="features">
+<div class="label">02 &nbsp; / &nbsp; Inside the SDK</div>
+<h2 id="features">Beyond a single prompt.</h2>
+<div class="grid">
+<article><h3>Route requests</h3><p>Set fallback models for failed calls or split traffic by weight to compare two models.</p></article>
+<article><h3>Resume a conversation</h3><p>Stream replies, run typed tools and store sessions in memory, Redis or Postgres.</p></article>
+<article><h3>Track spend</h3><p>Read token counts and costs per response. Choose whether a budget breach should warn, skip or throw.</p></article>
+</div>
+<a class="reference" href="https://07rjain.github.io/LLMlibrary/api/index.html">Browse the API reference <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+<footer><div class="wrap bar"><a href="https://subdomain.wtf/">← All projects</a><a href="https://www.npmjs.com/package/unified-llm-client">View on npm ↗</a></div></footer>
+<p role="status" id="status"></p>
+</body></html>

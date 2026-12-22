@@ -7,12 +7,12 @@ test("all projects render, search composes with filters, and reset restores ever
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page.locator(".project-card:visible")).toHaveCount(18);
+  await expect(page.locator(".project-card:visible")).toHaveCount(22);
   await page
     .getByRole("button", { name: "AI & agents 6", exact: true })
     .click();
   await expect(page.locator(".project-card:visible")).toHaveCount(6);
-  await expect(page.getByRole("status")).toHaveText("6 projects of 18");
+  await expect(page.getByRole("status")).toHaveText("6 projects of 22");
   await page.getByRole("searchbox").fill("android");
   await expect(page.locator(".project-card:visible")).toHaveCount(1);
   await expect(page.locator(".project-card:visible h3")).toContainText(
@@ -20,9 +20,9 @@ test("all projects render, search composes with filters, and reset restores ever
   );
   await page.getByRole("searchbox").fill("zzzz-no-project");
   await expect(page.getByText("No rabbit holes here. Yet.")).toBeVisible();
-  await expect(page.getByRole("status")).toHaveText("0 projects of 18");
+  await expect(page.getByRole("status")).toHaveText("0 projects of 22");
   await page.getByRole("button", { name: /Clear search & filters/ }).click();
-  await expect(page.locator(".project-card:visible")).toHaveCount(18);
+  await expect(page.locator(".project-card:visible")).toHaveCount(22);
   await expect(page.getByRole("searchbox")).toBeFocused();
   expect(errors).toEqual([]);
 });
@@ -31,16 +31,16 @@ test("sorting, shareable search state, and keyboard shortcuts work", async ({
   page,
 }) => {
   await page.goto("/?category=Creative&sort=az");
-  await expect(page.locator(".project-card:visible")).toHaveCount(2);
+  await expect(page.locator(".project-card:visible")).toHaveCount(3);
   await expect(
     page.locator(".project-card:visible").first().locator("h3"),
-  ).toContainText("Fontpress");
+  ).toContainText("AirInk");
   await page.locator("#sort").selectOption("za");
   await expect(
     page.locator(".project-card:visible").first().locator("h3"),
   ).toContainText("Nostalgia");
   await page
-    .getByRole("button", { name: "All projects 18", exact: true })
+    .getByRole("button", { name: "All projects 22", exact: true })
     .click();
   await page.locator("h1").click();
   await page.keyboard.press("/");
@@ -52,7 +52,7 @@ test("sorting, shareable search state, and keyboard shortcuts work", async ({
   await expect(page.getByRole("searchbox")).toHaveValue("sidenotes");
   await expect(page.locator(".project-card:visible")).toHaveCount(1);
   await page.getByRole("searchbox").press("Escape");
-  await expect(page.locator(".project-card:visible")).toHaveCount(18);
+  await expect(page.locator(".project-card:visible")).toHaveCount(22);
 });
 
 test("links use the preferred domains and random discovery opens a listed project", async ({
@@ -96,7 +96,7 @@ for (const width of [375, 428, 768, 1280, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator(".project-card:visible")).toHaveCount(18);
+    await expect(page.locator(".project-card:visible")).toHaveCount(22);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > window.innerWidth,
     );
@@ -120,7 +120,7 @@ test("the directory is useful without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4173/");
-  await expect(page.locator(".project-card")).toHaveCount(18);
+  await expect(page.locator(".project-card")).toHaveCount(22);
   await expect(page.locator(".project-link").first()).toBeVisible();
   await expect(page.locator(".directory-controls")).toBeHidden();
   await expect(page.locator('[data-project="sidenotes"] h3')).toContainText(

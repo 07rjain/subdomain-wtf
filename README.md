@@ -1,6 +1,6 @@
 # subdomain.wtf
 
-A directory of Rishabh’s apps, tools, and experiments. Eighteen projects, one little domain.
+A directory of Rishabh’s apps, tools, and experiments. Twenty-two projects, one little domain.
 
 **Website:** [subdomain.wtf](https://subdomain.wtf)  
 **Source:** [07rjain/subdomain-wtf](https://github.com/07rjain/subdomain-wtf)
@@ -56,6 +56,17 @@ SEO browser checks verify initial HTML, metadata, structured-data relationships,
 Vercel uses the included `vercel.json` to run `npm run build` and serve `dist/`. The framework preset is **Other**. The GitHub repository is connected to the Vercel project so pushes to `main` deploy automatically.
 
 The apex domain `subdomain.wtf` belongs to this directory. Existing project subdomains stay with their individual Vercel projects. Do not attach a wildcard domain to this directory: Nostalgia’s published music sites may use their own subdomains.
+
+### Standalone landing pages
+
+These static sites have independent Vercel deployments. The directory build does not copy them into `dist/`. For a page update, run `vercel link --project <project>` from the corresponding folder if it is not linked yet, then `vercel --prod` there and verify the custom URL. The libraries, demos, and AirInk source remain in their original repositories.
+
+| Folder | Vercel project | Public page |
+| --- | --- | --- |
+| `landings/airink` | `subdomain-airink` | [AirInk](https://airink.subdomain.wtf/) |
+| `landings/llm` | `subdomain-llm` | [Unified LLM Client](https://llm.subdomain.wtf/) |
+| `landings/imagery` | `subdomain-imagery-sdk` | [Imagery SDK](https://imagery-sdk.subdomain.wtf/) |
+| `landings/dictation` | `subdomain-dictation` | [Groq Dictation Kit](https://dictation.subdomain.wtf/) |
 
 ## Content and assets
 

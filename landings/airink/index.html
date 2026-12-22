@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirInk — Draw on your webcam with hand gestures</title>
+<meta name="description" content="Draw with a pinch and erase with two fingers. Run AirInk locally on your Mac and share your annotated webcam feed in Google Meet using OBS Virtual Camera.">
+<link rel="canonical" href="https://airink.subdomain.wtf/">
+<link rel="icon" href="/mark.svg">
+<meta name="theme-color" content="#f8f7ef">
+<meta property="og:title" content="AirInk — Draw in thin air">
+<meta property="og:description" content="Turn your webcam into a canvas with hand gestures. A local browser prototype for macOS.">
+<meta property="og:url" content="https://airink.subdomain.wtf/">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="mark.svg" alt="" width="42" height="42">AirInk</a>
+<nav aria-label="Main"><a href="#gestures">Gestures</a><a href="#setup">Setup</a><a href="https://github.com/07rjain/airink">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<p class="label"><span></span>Local prototype · macOS</p>
+<h1>Draw in<br><em>thin air.</em></h1>
+<p>Pinch to draw on your webcam feed. Lift two fingers to erase. Bring your sketches into Google Meet with OBS Virtual Camera.</p>
+<div class="links"><a class="cta" href="#setup">Get started <span>↓</span></a><a href="https://github.com/07rjain/airink">View source ↗</a></div>
+</div>
+<figure>
+<div id="demo">
+<img src="hand.svg" alt="Illustration of a pinching hand tracing a mint green loop, with dots marking tracked finger joints.">
+<svg id="pad" viewBox="0 0 620 490" aria-hidden="true">
+<g fill="none" stroke="#57fac1" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path id="loop" d="M52 302C102 153 286 110 239 231C198 333 76 404 94 313C111 226 261 88 311 137C346 171 169 362 225 337C269 317 323 208 390 218"/>
+<g id="drawing"></g></g></svg>
+<div class="tag">Pointer demo</div>
+</div>
+<figcaption><span>Drag to draw · No camera needed</span><button id="reset" type="button">Reset ↺</button></figcaption>
+</figure>
+</section>
+<section id="gestures">
+<p class="label">In the app</p>
+<h2>Your hand is the pen.</h2>
+<div class="steps">
+<article><svg viewBox="0 0 88 56" aria-hidden="true"><path d="M11 45Q23 3 37 21T74 14" stroke-dasharray="3 6"/><circle cx="74" cy="14" r="8"/></svg><h3>Point to aim</h3><p>Move your index finger in front of the camera. The cursor follows your fingertip.</p></article>
+<article><svg viewBox="0 0 88 56" aria-hidden="true"><path d="M8 40C44 40 56 -4 33 13S23 68 75 28"/><circle cx="75" cy="28" r="6"/></svg><h3>Pinch to draw</h3><p>Touch your thumb to your index finger and trace a line. Release to lift the pen.</p></article>
+<article><svg viewBox="0 0 88 56" aria-hidden="true"><path d="M6 39L25 20M12 47L31 28M42 35L58 19M50 43L66 27" stroke-dasharray="2 6"/><path d="M70 10L45 40M79 19L54 49"/></svg><h3>Two fingers to erase</h3><p>Raise your index and middle fingers, curl the others, and sweep over the ink.</p></article>
+</div>
+</section>
+<section id="setup">
+<div><p class="label">Setup on macOS</p><h2>Make your first mark.</h2>
+<p>Use a Mac with a webcam, a Chromium browser such as Chrome or Brave, Git, Node.js and npm.</p></div>
+<div class="instructions"><h3>01 &nbsp; Start the local app</h3>
+<pre><code>git clone https://github.com/07rjain/airink.git
+cd airink
+npm install
+npm run dev</code></pre>
+<button id="copy" type="button" hidden>Copy commands</button><span role="status"></span>
+<h3>02 &nbsp; Test your camera</h3>
+<p>Open <code>http://127.0.0.1:5173/</code>, select <b>Start camera</b> and allow camera access. Try drawing a circle.</p>
+<h3>03 &nbsp; Share in a call</h3>
+<p>Select <b>Hide UI</b>. In OBS Studio, capture the AirInk browser window with <b>Window Capture</b>. Start the virtual camera and select <b>OBS Virtual Camera</b> in Google Meet.</p>
+<a href="https://github.com/07rjain/airink/blob/HEAD/docs/OBS_MEET_SETUP.md">Full OBS setup guide ↗</a></div>
+</section>
+</main>
+<footer><a href="https://subdomain.wtf/">← All projects</a><a href="https://github.com/07rjain/airink/blob/HEAD/docs/TROUBLESHOOTING.md">Troubleshooting ↗</a></footer>
+</body></html>

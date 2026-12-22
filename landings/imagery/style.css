@@ -1,0 +1,69 @@
+@font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--base:#131217;--paper:#fffaf0;--accent:#ffaf95;--line:#39363e}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--paper);font:500 16px/1.6 Manrope,sans-serif;width:min(88%,1216px);margin:auto}
+a,button{color:inherit;text-decoration:none;transition:color .15s,background .15s}
+button{border:none;background:none;cursor:pointer;font:inherit}
+button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #78d6ff;outline-offset:3px}
+header,footer,.editor>div,figcaption .label{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:24px 0;font-size:15px;font-weight:650}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+.brand,nav,.actions,.label,#install{display:flex;align-items:center}
+.brand{font-size:23px;font-weight:760;letter-spacing:-.06em;gap:8px}
+.brand span,.label,#install,code,.editor{font-family:ui-monospace,Menlo,monospace}
+.brand span{border:1px solid #6f6574;letter-spacing:0;border-radius:4px;padding:1px 5px;font-size:11px;color:#dfcfe3}
+nav,.actions{gap:clamp(20px,3vw,42px)}
+.hero,#examples,.guides{display:grid;align-items:center;grid-template-columns:1.04fr 1fr;gap:5%;padding:clamp(48px,5.6vw,80px) 0}
+.label{font-size:12px;letter-spacing:.11em;text-transform:uppercase;gap:10px;color:#e4dbe2}
+.label i{width:7px;height:7px;background:var(--accent);border-radius:50%}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.07em;font-size:clamp(54px,6.65vw,92px);margin:28px 0}
+em{font-family:Georgia,serif;color:var(--accent);letter-spacing:-.06em;font-size:1.08em}
+p,.guides a{color:#c3bec6}
+.hero p{font-size:clamp(18px,1.5vw,22px);max-width:23em;letter-spacing:-.02em}
+.actions{margin:36px 0 24px;font-weight:700}
+.primary{padding:13px 22px;background:var(--paper);border-radius:9px;color:var(--base);display:flex;gap:18px;align-items:center}
+.primary span{font-size:23px;line-height:1}
+.primary:hover{background:var(--accent);color:var(--base)}
+#install{padding:12px 0;gap:15px;font-size:14px;color:#d4ced9}
+#install:hover{color:var(--accent)}
+#install code:before{content:'$ ';color:var(--accent)}
+figure{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#272033}
+figure img{display:block;width:100%;height:auto}
+figcaption{position:absolute;inset:auto 0 0;padding:13% 6% 6%;background:linear-gradient(transparent,#100b21e6 50%)}
+figcaption .label{margin-bottom:13px;color:white}
+.options{display:flex;background:#25232d;border:1px solid #56515e;padding:4px;border-radius:100px}
+.options button{flex:1;padding:10px 0;font-size:14px;font-weight:700;border-radius:100px}
+.options button[aria-pressed=true]{color:var(--base);background:var(--paper)}
+#examples,.guides{border-top:1px solid var(--line)}
+#examples{grid-template-columns: .8fr 1.2fr}
+h2{font-size:clamp(42px,5vw,68px)}
+#examples p{max-width:26em}
+#examples .options{max-width:365px;margin-top:24px}
+.editor{background:#1d1b23;border:1px solid var(--line);border-radius:16px;min-width:0;font-size:14px}
+.editor>div{border-bottom:1px solid var(--line);padding:10px 20px;color:#d5c9f8}
+.editor button{padding:8px}
+pre{margin:0;padding:26px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+code{font-size:.94em}
+code b{color:#c1b2ff;font-weight:500}
+code span{color:var(--accent)}
+.guides{grid-template-columns:repeat(3,1fr);align-items:start}
+h3{margin:0 0 10px;color:var(--paper);letter-spacing:-.03em;font-size:22px}
+.guides a:hover h3{color:var(--accent)}
+#status:not(:empty){position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--paper);color:#141217;border-radius:8px;padding:10px 20px}
+@media(max-width:850px){
+ body{width:min(90%,620px)}
+ .hero,#examples,.guides{grid-template-columns:1fr;gap:36px}
+ h1{font-size:clamp(44px,11vw,74px)}
+ .hero p{max-width:100%}
+ .actions{margin:26px 0 10px}
+ #install{font-size:clamp(12px,3.55vw,14px)}
+ nav a:first-child{display:none}
+ .brand{font-size:20px;gap:5px}
+ .brand img{width:28px}
+ nav{gap:14px;font-size:14px}
+ .options button{font-size:13px}
+ pre{padding:16px}
+}
+@media(max-width:380px){.brand span{display:none}.primary{padding:12px 15px;gap:8px}.actions{font-size:15px}.label{font-size:11px}}
